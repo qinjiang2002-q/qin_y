@@ -1,59 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
-    <title>我们的专属空间</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秦江 ❤️ 杨洁的专属空间</title>
     <style>
-        /* --- CSS 样式区域 --- */
+        /* --- CSS 美化升级区 --- */
 
-        /* 1. 给整个网页加个背景色 */
+        /* 1. 【背景大升级】 */
         body {
-            background-color: #ffe6e6; /* 淡淡的粉色 */
-            font-family: "Microsoft YaHei", sans-serif; /* 设置字体 */
-            text-align: center; /* 让所有东西都居中 */
+            /* 不再用单一的粉色背景 */
+            /* 如果你找到了背景图，把下面这行的注释取消掉，并确保图片叫 bg.jpg */
+            /* background-image: url('bg.jpg'); */
+            
+            /* 如果暂时没背景图，我们用一个高级的渐变色代替 */
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            
+            background-size: cover; /* 让背景图铺满整个屏幕 */
+            background-position: center; /* 背景图居中显示 */
+            background-attachment: fixed; /* 滑动页面时背景不动，显高级 */
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif; /* 换了一组更现代的字体 */
+            text-align: center;
             margin: 0;
-            padding-top: 50px; /* 离顶部有点距离 */
+            padding: 0;
+            min-height: 100vh; /* 确保高度至少占满一个屏幕 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* 2. 设计照片的样式 */
+        /* 一个大容器，把所有内容包在中间 */
+        .container {
+            padding: 30px;
+            max-width: 600px; /* 限制最大宽度，大屏看更精致 */
+        }
+
+        /* 2. 【照片质感升级】 */
         .profile-pic {
-            width: 200px; /* 限制宽度 */
-            height: 200px; /* 限制高度 */
-            border-radius: 50%; /* 把正方形图片变成圆的！ */
-            border: 5px solid white; /* 加个白边框 */
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* 加点阴影 */
-            object-fit: cover; /* 防止照片变形 */
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            /* 边框改细一点，颜色更柔和 */
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            /* 阴影变得更柔和、扩散得更远，增加立体感 */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            /* 给照片加一个小动画，加载时缓慢浮现 */
+            animation: fadeInDown 1s ease-out;
         }
 
-        /* 3. 设计名字的样式 */
+        /* 3. 【标题优化】 */
         h1 {
-            color: #ff4d4d; /* 字体改成红色 */
-            margin-top: 20px;
+            color: #d63031; /* 换了一个更有质感的深红色 */
+            margin-top: 25px;
+            font-size: 32px; /* 字号加大 */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* 加一点点文字阴影 */
+            letter-spacing: 2px; /* 字间距拉大一点点 */
         }
 
-        /* 4. 设计文字段落的样式 */
-        p {
-            color: #666;
-            font-size: 18px;
-        }
-
-        /* 5. 专门设计那句情话 */
-        .message {
-            margin-top: 30px;
-            color: #ff8080;
-            font-weight: bold;
-        }
-
-        /* 6. 计时器的样式 (之前跑偏的就是这一段) */
+        /* 4. 【核心升级：毛玻璃计时器】 */
         .timer-style {
-            font-size: 20px;
-            color: #555;
-            margin-top: 20px;
-            background-color: rgba(255, 255, 255, 0.6); /* 半透明白色背景 */
-            padding: 20px;
-            border-radius: 10px;
-            display: inline-block; /* 让背景框只包住文字 */
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px; /* 圆角更大 */
+            
+            /* --- 毛玻璃效果关键代码 --- */
+            background-color: rgba(255, 255, 255, 0.25); /* 背景变得更透明 */
+            backdrop-filter: blur(10px); /* 【核心】背景模糊滤镜，制造磨砂感 */
+            -webkit-backdrop-filter: blur(10px); /* 兼容苹果手机 */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* 加上一个半透明的细边框 */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* 柔和的阴影 */
+            
+            color: #2d3436; /* 文字颜色加深，对比更清晰 */
+            display: inline-block;
+            /* 加上浮现动画 */
+            animation: fadeInUp 1s ease-out 0.5s backwards; 
+        }
+
+        /* 计时器里数字的样式 */
+        .timer-num {
+            font-size: 36px;
+            font-weight: bold;
+            color: #e17055; /* 数字用一种暖橙红色，突出显示 */
+            margin: 0 5px;
+        }
+        .timer-label {
+            font-size: 14px;
+            color: #636e72;
+        }
+
+        /* 5. 【底部情话优化】 */
+        .message {
+            margin-top: 40px;
+            color: #636e72; /* 颜色更深沉、文艺一点 */
+            font-size: 18px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            line-height: 1.6; /* 增加行高，阅读更舒服 */
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        /* 定义两个简单的入场动画 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -65,22 +120,43 @@
         
         <h1>秦江 ❤️ 杨洁</h1>
         
-        <div id="love-timer" class="timer-style">正在计算时间...</div>
+        <div id="love-timer" class="timer-style">
+            ❤️ 正在加载我们的时光...
+        </div>
         
-        <p class="message">我希望能和你去遍所有的山川湖海。</p>
+        <p class="message">“我希望能和你去遍所有的山川湖海。”<br>从过去，到现在，向未来。</p>
     </div>
 
     <script>
-        // --- JavaScript 逻辑区域 ---
+        // --- JavaScript 逻辑区域 (不用动) ---
 
-        // 1. 这里设置你们在一起的日期
-        // 记得确认一下：是 2023年5月20日 吗？如果不是，在这里改
+        // 1. 确认你们的日期：2023年5月20日
         const startDate = new Date("2023-05-20");
 
-        // 2. 计算时间的函数
         function updateTimer() {
             const now = new Date(); 
             const diff = now - startDate; 
 
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 6
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            // 这里我们也稍微美化了一下结构
+            const timerString = `
+                <div style="margin-bottom: 10px; font-size: 16px;">我们已经相爱了：</div>
+                <span class="timer-num">${days}</span><span class="timer-label">天</span>
+                <span class="timer-num">${hours}</span><span class="timer-label">时</span>
+                <span class="timer-num">${minutes}</span><span class="timer-label">分</span>
+                <span class="timer-num">${seconds}</span><span class="timer-label">秒</span>
+            `;
+
+            document.getElementById("love-timer").innerHTML = timerString;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+
+</html>
