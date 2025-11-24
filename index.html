@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>我们的专属空间</title>
+    <style>
+        /* --- CSS 样式区域 --- */
+
+        /* 1. 给整个网页加个背景色 */
+        body {
+            background-color: #ffe6e6; /* 淡淡的粉色 */
+            font-family: "Microsoft YaHei", sans-serif; /* 设置字体 */
+            text-align: center; /* 让所有东西都居中 */
+            margin: 0;
+            padding-top: 50px; /* 离顶部有点距离 */
+        }
+
+        /* 2. 设计照片的样式 */
+        .profile-pic {
+            width: 200px; /* 限制宽度 */
+            height: 200px; /* 限制高度 */
+            border-radius: 50%; /* 把正方形图片变成圆的！ */
+            border: 5px solid white; /* 加个白边框 */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* 加点阴影 */
+            object-fit: cover; /* 防止照片变形 */
+        }
+
+        /* 3. 设计名字的样式 */
+        h1 {
+            color: #ff4d4d; /* 字体改成红色 */
+            margin-top: 20px;
+        }
+
+        /* 4. 设计文字段落的样式 */
+        p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* 5. 专门设计那句情话 */
+        .message {
+            margin-top: 30px;
+            color: #ff8080;
+            font-weight: bold;
+        }
+
+        /* 6. 计时器的样式 (之前跑偏的就是这一段) */
+        .timer-style {
+            font-size: 20px;
+            color: #555;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.6); /* 半透明白色背景 */
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block; /* 让背景框只包住文字 */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img src="photo.jpg" alt="我们的合照" class="profile-pic">
+        
+        <h1>秦江 ❤️ 杨洁</h1>
+        
+        <div id="love-timer" class="timer-style">正在计算时间...</div>
+        
+        <p class="message">我希望能和你去遍所有的山川湖海。</p>
+    </div>
+
+    <script>
+        // --- JavaScript 逻辑区域 ---
+
+        // 1. 这里设置你们在一起的日期
+        // 记得确认一下：是 2023年5月20日 吗？如果不是，在这里改
+        const startDate = new Date("2023-05-20");
+
+        // 2. 计算时间的函数
+        function updateTimer() {
+            const now = new Date(); 
+            const diff = now - startDate; 
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 6
